@@ -6,6 +6,7 @@ import qs.Common
 import qs.Modals.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -459,7 +460,7 @@ PluginSettings {
             anchors.margins: Theme.spacingM
             spacing: Theme.spacingM
 
-            DankIcon {
+            DIcon {
                 name: root.connectionIcon()
                 size: Theme.iconSizeLarge
                 color: root.connectionColor()
@@ -497,7 +498,7 @@ PluginSettings {
         font.weight: Font.Bold
     }
 
-    DankDropdown {
+    DDropdown {
         width: parent.width
         text: "Credential provider"
         description: root.availabilityKnown && !root.secretToolAvailable
@@ -525,7 +526,7 @@ PluginSettings {
         wrapMode: Text.WordWrap
     }
 
-    DankTextField {
+    DTextField {
         id: tokenField
         visible: root.credentialProvider === "secret-service"
         width: parent.width
@@ -544,7 +545,7 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: root.snapshot.auth && root.snapshot.auth.secretPresent ? "Replace and test" : "Save and test"
             iconName: "key"
             enabled: root.secretToolAvailable && root.transientToken.length > 0 && !root.secretStore.busy
@@ -553,7 +554,7 @@ PluginSettings {
             onClicked: root.saveToken()
         }
 
-        DankButton {
+        DButton {
             text: "Forget token"
             iconName: "delete"
             enabled: root.secretToolAvailable && root.snapshot.auth
@@ -575,7 +576,7 @@ PluginSettings {
         }
     }
 
-    DankButton {
+    DButton {
         visible: root.credentialProvider === "environment"
         width: parent.width
         text: "Test environment token"
@@ -623,7 +624,7 @@ PluginSettings {
         wrapMode: Text.WordWrap
     }
 
-    DankTextField {
+    DTextField {
         id: organizationField
         width: parent.width
         labelText: "Organization ID"
@@ -649,7 +650,7 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: "Apply organization"
             enabled: root.organizationDraft.trim() !== String(root.loadValue("organizationId", "") || "").trim()
                      && !root.snapshot.busyAction
@@ -658,7 +659,7 @@ PluginSettings {
             onClicked: root.applyOrganization()
         }
 
-        DankButton {
+        DButton {
             text: root.pendingAccountRefreshId ? "Refreshing account…" : "Refresh account"
             iconName: "refresh"
             backgroundColor: Theme.surfaceContainerHighest
@@ -690,7 +691,7 @@ PluginSettings {
         wrapMode: Text.WordWrap
     }
 
-    DankDropdown {
+    DDropdown {
         width: parent.width
         text: "Endpoint"
         description: "Select the endpoint assigned to this machine."
@@ -708,7 +709,7 @@ PluginSettings {
         wrapMode: Text.WordWrap
     }
 
-    DankButton {
+    DButton {
         width: parent.width
         text: "Use this endpoint"
         iconName: "devices"
@@ -781,7 +782,7 @@ PluginSettings {
         defaultValue: "profile"
     }
 
-    DankDropdown {
+    DDropdown {
         width: parent.width
         text: "Account refresh"
         description: "How often to read endpoint and profile state."
@@ -790,7 +791,7 @@ PluginSettings {
         onValueChanged: function(value) { root.savePollInterval("apiPollSeconds", value) }
     }
 
-    DankDropdown {
+    DDropdown {
         width: parent.width
         text: "DNS check"
         description: "How often to verify local Control D DNS routing."
@@ -846,7 +847,7 @@ PluginSettings {
                 width: parent.width
                 spacing: Theme.spacingS
 
-                DankIcon {
+                DIcon {
                     name: "warning"
                     size: Theme.iconSize
                     color: Theme.warning
@@ -869,7 +870,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankToggle {
+            DToggle {
                 width: parent.width
                 text: "Allow unconfirmed pauses"
                 description: root.allowUnconfirmedPause ? "Enabled · remote state cannot be read back" : "Off by default"
@@ -957,7 +958,7 @@ PluginSettings {
                         { text: "Clear cache", icon: "delete_sweep", command: "clearCache" }
                     ]
 
-                    DankButton {
+                    DButton {
                         required property var modelData
                         text: modelData.text
                         iconName: modelData.icon
@@ -969,7 +970,7 @@ PluginSettings {
                     }
                 }
 
-                DankButton {
+                DButton {
                     text: "Copy summary"
                     iconName: "content_copy"
                     backgroundColor: Theme.surfaceContainerHighest

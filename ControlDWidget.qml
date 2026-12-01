@@ -6,6 +6,7 @@ import qs.Modals.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -354,7 +355,7 @@ PluginComponent {
             Accessible.name: root.tooltipText()
             Accessible.role: Accessible.Button
 
-            DankIcon {
+            DIcon {
                 name: root.stateIcon(root.snapshot.overallState)
                 size: root.iconSize
                 color: root.stateColor(root.snapshot.overallState)
@@ -382,7 +383,7 @@ PluginComponent {
             Accessible.name: root.tooltipText()
             Accessible.role: Accessible.Button
 
-            DankIcon {
+            DIcon {
                 anchors.centerIn: parent
                 name: root.stateIcon(root.snapshot.overallState)
                 size: root.iconSize
@@ -401,7 +402,7 @@ PluginComponent {
             showCloseButton: true
 
             headerActions: Component {
-                DankActionButton {
+                DActionButton {
                     iconName: root.snapshot.api && root.snapshot.api.state === "loading"
                               ? "progress_activity" : "refresh"
                     iconColor: Theme.surfaceVariantText
@@ -423,7 +424,7 @@ PluginComponent {
                     root.sendCommand("refreshAll", {})
             }
 
-            DankFlickable {
+            DFlickable {
                 width: parent.width
                 height: Math.max(0, root.popoutHeight - popout.headerHeight - popout.detailsHeight)
                 contentWidth: width
@@ -455,7 +456,7 @@ PluginComponent {
                                 width: parent.width
                                 spacing: Theme.spacingM
 
-                                DankIcon {
+                                DIcon {
                                     name: root.stateIcon(root.snapshot.overallState)
                                     size: Theme.iconSizeLarge
                                     color: root.stateColor(root.snapshot.overallState)
@@ -510,7 +511,7 @@ PluginComponent {
                                 wrapMode: Text.WordWrap
                             }
 
-                            DankButton {
+                            DButton {
                                 visible: root.snapshot.phase === "setupRequired"
                                          || root.snapshot.overallState === "authError"
                                 width: parent.width
@@ -540,7 +541,7 @@ PluginComponent {
                             anchors.margins: Theme.spacingM
                             spacing: Theme.spacingS
 
-                            DankToggle {
+                            DToggle {
                                 width: parent.width
                                 text: "Protection"
                                 description: root.protectionDescription()
@@ -565,7 +566,7 @@ PluginComponent {
                                 opacity: 0.3
                             }
 
-                            DankDropdown {
+                            DDropdown {
                                 width: parent.width
                                 text: "Profile"
                                 description: "Assigned to this endpoint"
@@ -612,7 +613,7 @@ PluginComponent {
                                     anchors.margins: Theme.spacingS
                                     spacing: Theme.spacingS
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "warning"
                                         size: Theme.iconSizeSmall
                                         color: Theme.warning
@@ -646,7 +647,7 @@ PluginComponent {
                                         { label: "1 day", seconds: 86400 }
                                     ]
 
-                                    DankButton {
+                                    DButton {
                                         required property var modelData
                                         property var pausePreset: modelData
                                         text: pausePreset.label
@@ -682,7 +683,7 @@ PluginComponent {
                                     wrapMode: Text.WordWrap
                                 }
 
-                                DankButton {
+                                DButton {
                                     width: parent.width
                                     text: root.snapshot.capabilities
                                           && root.snapshot.capabilities.pauseMode === "unconfirmed"
@@ -753,7 +754,7 @@ PluginComponent {
                                 width: parent.width
                                 spacing: Theme.spacingS
 
-                                DankIcon {
+                                DIcon {
                                     name: root.dnsIcon()
                                     size: Theme.iconSize
                                     color: root.dnsColor()
@@ -780,7 +781,7 @@ PluginComponent {
                                     }
                                 }
 
-                                DankButton {
+                                DButton {
                                     id: dnsButton
                                     text: root.snapshot.dns && root.snapshot.dns.state === "checking" ? "Checking…" : "Check now"
                                     buttonHeight: Theme.iconSize + Theme.spacingS
@@ -831,7 +832,7 @@ PluginComponent {
                             elide: Text.ElideRight
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             id: settingsButton
                             iconName: "settings"
                             tooltipText: "Open Control D settings"
